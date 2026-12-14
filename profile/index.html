@@ -11,7 +11,7 @@
 </head>
 <body>
 <main>
-<header class="top"><a href="../">Competencies in Practice</a><nav><a href="../#profiles">Profiles</a><a href="../#study">The study</a><a href="https://cdeteaching.github.io/" target="_blank" rel="noopener">Courses</a></nav></header>
+<header class="top"><a href="../">Competencies in Practice</a><nav><a href="../#profiles">Profiles</a><a href="../#study">The study</a><a href="https://cdeteaching.github.io/CDEteaching/" target="_blank" rel="noopener">Courses</a></nav></header>
 <nav class="tabs" id="tabs" aria-label="Professional fields"></nav>
 
 <p class="kicker">Qualification profile · BRIDGE study, 2026</p>
@@ -87,7 +87,7 @@ function render(){
   const pick=COMPETENCES.map((c,i)=>({i,gap:f.med[i]-vals[i]})).filter(x=>has(f.med[x.i])&&x.gap>0).sort((a,b)=>b.gap-a.gap).slice(0,6);
   $('courseintro').textContent=pick.length?'These competences are below the typical level in this field. The courses below can help you build them.':'Your profile reaches the typical level of this field in every competence. Browse all courses at cdeteaching.';
   $('courses').innerHTML=pick.flatMap(({i})=>COURSES[i].map(k=>`<a class="course" style="--c:${col(i)}" href="${esc(k.u)}" target="_blank" rel="noopener"><strong>${esc(k.t)}</strong><small>${esc(COMPETENCES[i].n)}</small></a>`)).join('')
-    +`<a class="course" style="--c:var(--acc)" href="${esc(COURSE_BASE)}" target="_blank" rel="noopener"><strong>All courses at cdeteaching</strong><small>cdeteaching.github.io</small></a>`;
+    +`<a class="course" style="--c:var(--acc)" href="${esc(COURSE_BASE)}" target="_blank" rel="noopener"><strong>All courses at cdeteaching</strong><small>cdeteaching.github.io/CDEteaching</small></a>`;
   for(const b of document.querySelectorAll('#tabs button')) b.onclick=()=>{field=b.dataset.k;render()};
 }
 $('showref').addEventListener('change',render);

@@ -7,7 +7,7 @@
 - `data.js`: competences, qualification profiles, texts and course links (shared by both pages)
 - `style.css`: shared styles
 
-Landing page for the Menon competence platform. It shows a person's Menon chart next to the reference profiles of three professional fields and links to e-learning courses at [cdeteaching](https://cdeteaching.github.io/).
+Landing page for the Menon competence platform. It shows a person's Menon chart next to the reference profiles of three professional fields and links to e-learning courses at [cdeteaching](https://cdeteaching.github.io/CDEteaching/).
 
 ## How the data arrives
 
