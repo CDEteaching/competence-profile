@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Your competence profile</title>
-<meta name="claude:search" content="A page that reads a Menon competence measurement from the link, draws it as a coloured radial spider chart and sets it beside reference profiles of three professional fields. Visitors switch between fields, see where their profile sits against the typical level, and get links to matching e-learning courses. Competence dashboard, radar chart, career field comparison.">
+<meta name="claude:search" content="A page that reads a Menon measurement of ten competences from the link, draws it as a coloured radial chart and sets it beside reference profiles of three professional fields. Visitors switch between fields, see where their profile sits against the typical level, and get links to matching e-learning courses. Competence dashboard, radar chart, career field comparison.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -31,7 +31,7 @@ svg{display:block;width:100%;height:auto;max-width:440px;margin:0 auto}
 label.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px;cursor:pointer}
 label.chk input{width:18px;height:18px;accent-color:var(--acc)}
 .rows{display:grid;gap:6px;margin-top:12px}
-.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.5em;gap:12px;align-items:center;font-size:14px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.8em;gap:12px;align-items:center;font-size:14px}
 .bar{position:relative;height:14px;background:var(--card);border-radius:4px}
 .bar i{position:absolute;inset:0 auto 0 0;border-radius:4px}
 .bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--out)}
@@ -43,23 +43,26 @@ label.chk input{width:18px;height:18px;accent-color:var(--acc)}
 .course strong{display:block;font-size:15px;margin-bottom:4px}
 .course small{color:var(--mute);font-size:13px}
 .small{font-size:13px;color:var(--mute)}
+h3{font-size:17px;margin:18px 0 6px}
+.prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:4px 32px}
+.prof p,.about p{font-size:15px}
 details{margin-top:28px;font-size:14px}summary{cursor:pointer;font-weight:600}
 code{overflow-wrap:anywhere;font-size:13px}
-@media(max-width:600px){.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3em}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.5em}}
 </style>
 </head>
 <body>
 <main>
 <nav class="tabs" id="tabs" aria-label="Professional fields"></nav>
 
-<p class="kicker">Professional field · Bridge study, 2026</p>
+<p class="kicker">Qualification profile · BRIDGE study, 2026</p>
 <h1 id="ftitle">Research and research-related fields</h1>
 <p id="fdesc"></p>
 <p class="note" id="src">You came from the Menon platform. Your values stay in your browser and are not sent to a server.</p>
 
 <hr>
 <h2>Your profile and this field</h2>
-<p class="small">The grey outline shows the level at which each competence is <strong>typically required</strong> in this field. It describes practice, it is not a target or an assessment.</p>
+<p class="small">The black outline shows the level at which each competence is <strong>typically demanded</strong> in this field, as reported by practitioners. It describes practice, it is not a target or an assessment.</p>
 
 <div class="grid">
   <section class="card">
@@ -70,125 +73,137 @@ code{overflow-wrap:anywhere;font-size:13px}
   </section>
   <section class="card">
     <h3 id="refh">Reference</h3>
-    <p class="sub">Typical level (median) and typical range (dashed)</p>
+    <p class="sub">Typical level of demand (median of practitioners)</p>
     <svg id="ref" viewBox="0 0 440 440" role="img" aria-label="Reference profile of the field"></svg>
   </section>
 </div>
 
 <h2 style="margin-top:32px">Competence by competence</h2>
-<p class="small">Coloured bar: your value. Black tick: the field's median. Grey band: the field's typical range.</p>
+<p class="small">Coloured bar: your value. Black tick: the level typically demanded in this field. Levels: 1 remember, 2 understand, 3 apply, 4 analyse, 5 create / evaluate. Professional and disciplinary competences were not part of the study and have no reference.</p>
 <div class="rows" id="rows"></div>
+
+<hr>
+<h2>Working in this field</h2>
+<p class="kicker" id="profh"></p>
+<div class="prof" id="prof"></div>
 
 <hr>
 <h2>Courses that fit</h2>
 <p id="courseintro" class="small"></p>
 <div class="courses" id="courses"></div>
 
+<hr>
+<div id="about" class="about"></div>
+
 <details>
   <summary>How the link works</summary>
-  <p>Menon appends your values to the link after <code>#</code>, for example <code>#civil-both-34-30-38-26-32-39-35-24-38-34-32-31-29-41-30-30</code>: the professional field (<code>research</code>, <code>org</code> or <code>civil</code>), the view (<code>self</code>, <code>external</code> or <code>both</code>), then one value per competence. The part after <code>#</code> is never sent to the web server, so the values stay in the browser.</p>
-  <p class="small">Prototype: competence names, the value scale, reference profiles and course links are placeholders until the real Menon definitions are filled in.</p>
+  <p>Menon appends the ten values of your chart to the link after <code>#</code>, on a scale from 0 to 5, for example <code>#2.6-3-2.4-3.2-1.6-2.2-3.6-1.4-3.2-2.4</code>. The reference profiles of the three fields are part of this page. The part after <code>#</code> is never sent to the web server, so your values stay in the browser.</p>
+  <p class="small">Course links are placeholders for now.</p>
 </details>
 </main>
 
 <script>
 {
-/* ---------- CONFIG: replace placeholders with the real Menon definitions ---------- */
-const MAX = 48; // ASSUMPTION: top of the Menon value scale
-const COMPETENCES = Array.from({length:16},(_,i)=>`Competence ${i+1}`); // ASSUMPTION: 16 competences, names unknown
+/* ================= CONFIG: fill in the real definitions ================= */
+const MAX = 5; // Menon scale 0-5
+// 10 competences in Menon's order, clockwise starting at the top (from the Menon chart)
+const COMPETENCES = [
+  {n:'Integration competence', h:350}, {n:'Systems thinking', h:295}, {n:'Futures thinking', h:262},
+  {n:'Values thinking', h:218}, {n:'Strategic thinking', h:198}, {n:'Implementation competence', h:172},
+  {n:'Inter-personal competence', h:155}, {n:'Intra-personal competence', h:138},
+  {n:'Professional competences', h:46}, {n:'Disciplinary competence', h:6}
+];
+const LEVELS = ['','Remember','Understand','Apply','Analyse','Create / evaluate'];
+// Qualification profiles from the BRIDGE study 2026 (median of practitioners' self-reported level of demand, 0-5).
+// Same order as COMPETENCES. null = not part of the study (no reference).
 const FIELDS = {
-  research:{name:'Research and research-related fields',tab:'Research',desc:'Work at universities, research institutes and in research-related roles such as science policy or research management.',
-    med:[40,36,34,38,30,28,32,30,34,36,30,28,32,34,26,24],lo:-5,hi:5},
-  org:{name:'Organisational practice',tab:'Organisational practice',desc:'Work in public administration, companies and international organisations, in roles such as project management, consulting or programme coordination.',
-    med:[30,32,36,30,38,36,34,32,30,28,36,38,30,28,34,32],lo:-5,hi:5},
-  civil:{name:'Civil society initiatives',tab:'Civil society initiatives',desc:'Work in NGOs, associations, social movements and community initiatives.',
-    med:[28,30,32,28,34,38,36,30,36,38,34,30,34,36,32,30],lo:-6,hi:6}
+  research:{name:'Research and research-related fields',tab:'Research',n:6,
+    desc:'Work at universities, universities of applied sciences, universities of teacher education and other research-related settings.',
+    med:[3,3.5,4.5,5,3,5,4,4.5,null,null], mean:[3,3,3.5,4.8,2.8,4.2,3.6,4.2,null,null],
+    who:"The professionals interviewed for this profile (n=6) work in higher education and research-related settings, including universities, universities of applied sciences, and universities of teacher education. Their roles span research and academic staff positions such as research associates, postdoctoral researchers, and doctoral candidates, as well as teaching roles and leadership positions including lecturers, heads of department, and project and research leads.", tasks:"Researchers working in sustainability science share a recognisable set of tasks. For researchers employed in higher education institutions, teaching and student supervision take up a substantial part of the working week: preparing and delivering courses, grading assignments, supervising theses, and designing learning formats that bring students into contact with real-world partners. Research work spans the full project cycle: developing ideas, writing proposals, collecting and analysing data through quantitative and/or qualitative formats, and turning findings into papers through drafting, co-authoring, and revision, often over months or years. Knowledge translation is an ongoing responsibility alongside academic writing: producing policy briefs, public presentations, and educational materials for audiences outside the discipline. Coordination and stakeholder management run through almost everything else - attending team meetings, working with practice partners who have different expectations and vocabularies than academic collaborators, and advising colleagues on design or funding questions. Administrative work rounds out the picture: tracking budgets, writing funder reports, and the correspondence that keeps projects moving.", sit:"Researchers in this profile regularly navigate the gap between academic and non-academic work. Practice partners come with different expectations and timelines than academic collaborators and bridging that gap requires patient negotiation and a willingness to adapt when partnerships hit unexpected obstacles. Working across disciplinary boundaries is another recurring experience: sustainability research draws on ecology, economics, social science, and education simultaneously, and researchers learn to translate across these differences not just in writing but in how they frame questions and build shared understanding. The long, often invisible arc of a research project (proposals rejected and resubmitted, papers under review for a year or more, ethical approvals delayed) is something researchers must come to terms with, particularly early in their careers. Field research in international contexts adds its own layer of complexity: coordinating logistics across time zones, managing relationships with local partners and research assistants, and adapting plans when conditions on the ground change. Underlying all of this is a persistent tension between the demands of project management and grant writing and the need for genuine intellectual depth: time to read, think, and engage seriously with the ideas that make the work meaningful.", app:"Values-thinking stands out as the most strongly demanded competency in this profile, reflecting the centrality of normative reasoning in sustainability science. Implementation and intra-personal competence follow closely. Systems thinking and integrated problem-solving sit in the mid-range despite their prominence in sustainability theory. Strategic thinking is the least demanded competency — a pattern that sets researchers apart from the other two profiles and may reflect the degree to which strategic planning is structurally embedded in project design rather than a daily operational requirement."},
+  org:{name:'Organisational practice',tab:'Organisational practice',n:8,
+    desc:'Work in business, politics and administration, where sustainability is a dedicated function or strategic priority.',
+    med:[3,1,3,3.5,3,3,5,3,null,null], mean:[3.43,1.75,3.5,3.5,3.12,3.43,4.14,3.5,null,null],
+    who:"The professionals interviewed for this profile (n=8) work across a range of organisational settings in which sustainability is a dedicated function or strategic priority. This includes sustainability departments in private companies, public administrations, and educational institutions, as well as consultancy firms and self-employed practitioners. Represented sectors include energy, retail, postal and logistics services, and cantonal and municipal government. Participants held roles such as sustainability manager, project lead, head of sustainability, and independent consultant.", tasks:"Professionals working in organisational sustainability practice share a recognisable set of tasks. Strategy development and reporting are central recurring responsibilities: developing and updating sustainability strategies, compiling reports for executive bodies, coordinating input across organisational units, and working with Key Performance indicators (KPIs), data, and policy statements. Project management runs through almost everything else: planning timelines, monitoring budgets and milestones, distributing tasks across cross-functional teams, and managing several projects simultaneously, which requires constant re-prioritisation. Stakeholder coordination and meeting facilitation are daily constants: chairing governance bodies, preparing and running advisory meetings, drafting agendas and minutes, and maintaining networks that span entire organisations and external partners. Workshop design and facilitation constitute a distinct recurring activity in several sub-profiles, involving method selection, format design, group facilitation, and synthesis of results into reports and strategic recommendations. Internal lobbying and change management are ongoing responsibilities, particularly in corporate and public administration settings: making the case for sustainability within one’s own organisation, negotiating with other units, and anchoring topics structurally. External communication rounds out the picture: articles, social media, conference presentations, and participation in professional networks.", sit:"A recurring type of situation involves making something move in an organisational or political system that was not designed with sustainability in mind. Professionals in this profile often operate from a position of limited formal authority while the actual task requires coordination across many actors with different interests. This demands persistence: learning who holds which levers, building the case over time, and accepting that decisions may not fully reflect the work that went into preparing them. A specific challenge involves introducing measures that some stakeholders perceive as constraints - whether on travel, procurement, or infrastructure siting. Navigating genuinely polarised positions while maintaining diplomatic credibility with all parties, and separating personal conviction from institutional process, is something most describe learning gradually. A third recurring situation involves working at the boundary of different knowledge systems and institutional logics, often as the generalist in a room of specialists. Getting all relevant voices into a process and managing divergent expectations about what it will deliver is particularly demanding at the start of projects, before shared understanding of the goal has been established. Finally, practitioners across this profile note that the visible product (for example a report, a strategy, a completed event) represents only a fraction of the actual work. Preparatory coordination, behind-the-scenes alignment, relational groundwork that makes everything else possible rarely appear in job descriptions or performance reviews.", app:"Inter-personal competence stands out as the most strongly demanded competency in this profile, reflecting the centrality of coordination, mediation, and stakeholder management in organisational sustainability work. The remaining competencies - with the exception of systems thinking — are demanded at a broadly consistent and solid level, giving this profile a notably flat and evenly distributed shape. Systems thinking sits distinctly lower than in either other profile, suggesting that understanding relevant actors and conditions is sufficient for daily practice without requiring deeper systems analysis."},
+  civil:{name:'Civil society initiatives',tab:'Civil society initiatives',n:5,
+    desc:'Work in non-governmental organisations, advocacy networks, international development organisations and other civil society initiatives.',
+    med:[3,3,5,5,3,5,5,5,null,null], mean:[3.8,2.6,4.4,4.4,3.8,4.6,4.6,4.4,null,null],
+    who:"The professionals interviewed for this profile (n=7, 2 of them did not fill out the indicators) work in civil society organisations, advocacy networks, international development organisations, and certification bodies, as well as self-employed practitioners and student-led initiatives. Their roles span programme and project management, policy and advocacy work, strategic communications, training design and facilitation, and research support - often combining several of these functions within a single position.", tasks:"Professionals working in civil society initiatives share a recognisable set of tasks. A central recurring activity is the development and delivery of workshops, trainings, and educational formats for diverse audiences, with facilitation styles ranging from structured curricula to open, participatory formats drawing on experiential and transformative learning methods. A large share of regular work involves translating complex sustainability issues for different audiences - adapting the same message for journalists, politicians, funders, internal teams, and the general public, and anticipating what each audience needs to understand and act on. Many practitioners are responsible for organising meetings, coordinating logistics, and ensuring that diverse stakeholders remain informed and aligned across both internal teams and cross-organisational networks. Building and maintaining relationships with partner organisations, allied NGOs, and institutional networks is a consistent task, involving negotiation, coalition-building, and in international contexts sustained cultural sensitivity. Strategic reflection (scanning for gaps, anticipating challenges, scenario thinking) happens both proactively and reactively, often without clear external prompts. Day-to-day administrative work includes budget tracking, funding applications, and documentation; in some contexts this means translating field realities into the formal project language that funders require. For those involved in international programmes or compliance work, periodic field visits add a further recurring layer: direct observation, structured conversations with frontline actors, and assessment of whether programmatic standards hold up in practice.", sit:"Working in civil society initiatives often means operating at the intersection of ambitious goals and slow, uneven realities. Several practitioners describe arriving at a task (a new role, a training to design, a pilot to run) with significant gaps in knowledge and having to decide whether to simulate certainty or openly invite input. One recalled their very first international training: rather than presenting a finished framework, they invited external experts and structured the event to gather feedback from participants, returning home with hundreds of adjustments. The lesson (that people on the ground know what is workable) became a guiding principle carried into every subsequent negotiation with reluctant partners. Some of the most vivid situations involve moments where the work refuses to proceed in an orderly way: a partner suddenly objects, a volunteer network grows faster than anyone anticipated, or the week starts without a single pressing task. One practitioner described the experience of finding no emails and no agenda on a Monday morning not as relief, but as a responsibility to self-generate direction and pursue problems that have not yet announced themselves. A recurring challenge involves working across cultural and institutional divides where misunderstanding is structurally likely. Practitioners describe the effort of building basic human connection before any substantive content can land - deciding that the first task in a room of disengaged participants is not to deliver information but to become someone worth listening to. A particular kind of situation involves repetition that serves a purpose: the same question raised at every annual meeting, arriving at the same conclusion, with the temptation to shortcut the process. Several practitioners found that allowing the group to reach the conclusion themselves again matters for collective ownership. Finally, there is a recurring experience of living between the visible and invisible dimensions of this work: the impressive-looking activities represent a small fraction of actual working time, while correspondence, coordination, and relationship maintenance leave no visible trace.", app:"This profile shows the highest overall competency demand and the least specialisation across the three profiles. Implementation competence and inter-personal competence are equally and most strongly demanded (higher than in any other profile) reflecting the need to simultaneously move things forward and build the relational foundations that make movement possible, often without formal authority. Futures-thinking, values-thinking, and intra-personal competence follow closely. Systems thinking is the least demanded competency, though it sits somewhat higher than in organisational practice, suggesting that an awareness of relevant actors and system conditions remains part of the working context."}
 };
-const SAMPLE=[34,30,38,26,32,39,35,24,38,34,32,31,29,41,30,30]; // example from Menon
+const ABOUT = {project:["The BRIDGE project - From Learning to Practice: Digitally Bridging Competence Frameworks and Professional Realities in Sustainability Education - investigated how sustainability professionals apply and contextualise sustainability competencies in their daily work. The project focused on the three qualification profiles of the Master’s in Sustainability Transformations: Research and research-related fields, Organisational practice (e.g. business, politics, and administration), and Civil society initiatives (e.g. non-governmental organisations).","In 2026, semi-structured interviews were conducted with 21 sustainability professionals (Research: n=6, Organisational practice: n=8, Civil society initiatives: n=7) in Switzerland. Participants were asked to describe recurring tasks as well as concrete professional situations and challenges. Interview segments were then mapped to the Key Sustainability Competencies framework (Redman & Wiek, 2021) using a co-coding process. From the coded material, competency indicators were formulated at multiple levels of demand for each competency. The same participants were subsequently invited to complete a survey (response rates were Research: n=6, Organisational practice: n=8, and Civil society initiatives: n=5). In the survey, participants were presented with three typical professional situations drawn from the interviews. They were asked how frequently they encounter such situations in their work and then indicated at which level of demand they apply the relevant competency. Results were analysed per qualification profile."], use:["Use the profiles to explore which competencies are most relevant for the professional field you aspire to enter. Each profile describes the kinds of tasks practitioners carry out regularly, the situations they encounter, and the level at which they typically apply sustainability competencies in their daily work. Reading across profiles can help you identify what distinguishes different professional contexts and where your own competence development may need particular attention.","The profiles can also serve as a starting point for reflection: consider which situations resonate with your own experiences or ambitions and use the competency descriptions to set concrete learning goals. If you are unsure which profile applies to you, many sustainability professionals draw on competencies from more than one - the profiles are reference points, not rigid categories. The competency demand reported in each profile are expressed as both a mean and a median; where the two differ, the median better reflects the typical response, as it is less sensitive to individual outliers in a small sample.","Please note that the competency profiles presented here are based on a small sample of practitioners and reflect a particular moment in time. The tasks and situations described offer a grounded but illustrative picture; professional realities in your specific field or organisation may differ."], compare:"Across the three profiles, the competency demand patterns differ in both shape and level. The research profile is uneven, with values-thinking as a clear peak and strategic thinking notably low - suggesting a profile centred on normative reasoning and iterative implementation rather than strategic planning. The organisational practice profile is the flattest of the three: inter-personal competence stands out at the high end and systems thinking at the low end, while most other competencies cluster at a broadly consistent mid-level. The civil society profile shows the highest overall demand and the broadest distribution - implementation and inter-personal competence are jointly the highest scores across all three profiles, and no single competency falls markedly low except systems thinking. If one pattern distinguishes civil society work from the others, it is breadth: a wide range of competencies is demanded at a high level simultaneously."};
 const COURSE_BASE = 'https://cdeteaching.github.io/';
-// competence index -> courses (placeholders; set real titles and URLs)
-const COURSES = COMPETENCES.map((c,i)=>[{t:`E-learning module for ${c}`,u:COURSE_BASE}]);
-/* ------------------------------------------------------------------------------- */
+// courses per competence (placeholders)
+const COURSES = COMPETENCES.map(c=>[{t:`E-learning module: ${c.n}`, u:COURSE_BASE}]);
+const SAMPLE = [2.6,3,2.4,3.2,1.6,2.2,3.6,1.4,3.2,2.4]; // shown when the link carries no values
+/* ======================================================================== */
 
-const hue=i=>(355-18*i+360)%360;
-const col=(i,l=58,s=70)=>`hsl(${hue(i)} ${s}% ${l}%)`;
+const N=COMPETENCES.length;
+const col=(i,l=62,s=80)=>`hsl(${COMPETENCES[i].h} ${s}% ${l}%)`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const N=COMPETENCES.length;
+const clamp=v=>Math.max(0,Math.min(MAX,v));
+const fmt=v=>(Math.round(v*10)/10).toLocaleString('en');
 
+// Link format: #v1-v2-...-v10, optionally preceded by a field key: #civil-v1-...-v10
 function parse(){
-  const h=decodeURIComponent(location.hash.slice(1));
-  const demo=!/\d/.test(h);
-  const parts=(demo?(h||'civil')+'-both-'+SAMPLE.join('-'):h).split('-');
-  const field=FIELDS[parts[0]]?parts[0]:'research';
-  const mode=['self','external','both'].includes(parts[1])?parts[1]:null;
-  const nums=parts.slice(mode?2:1).map(Number).filter(n=>Number.isFinite(n));
-  const vals=nums.length>=N?nums.slice(0,N).map(v=>Math.max(0,Math.min(MAX,v))):null;
-  const ext=nums.length>=2*N?nums.slice(N,2*N):null; // ASSUMPTION: 'both' with 32 values = self then external
-  return {field,mode,vals,ext,demo};
+  const parts=decodeURIComponent(location.hash.slice(1)).split('-').filter(Boolean);
+  const field=FIELDS[parts[0]]?parts[0]:null;
+  const nums=parts.filter(x=>/^\d+([.,]\d+)?$/.test(x)).map(x=>Number(x.replace(',','.')));
+  const vals=nums.length===N?nums.map(clamp):null;
+  const bad=nums.length>0&&!vals;
+  return {field:field||'research',vals:vals||SAMPLE,demo:!vals,bad,count:nums.length};
 }
 
-const C=220,R=200,R0=36;
-const rad=v=>R0+(R-R0)*Math.max(0,Math.min(MAX,v))/MAX;
-const ang=i=>(-90+i*360/N)*Math.PI/180;
+const C=220,R=205,R0=38,GAP=0.05;
+const rad=v=>R0+(R-R0)*clamp(v)/MAX;
+const ang=i=>(-90-180/N+i*360/N)*Math.PI/180;
 const pt=(r,a)=>`${(C+r*Math.cos(a)).toFixed(2)} ${(C+r*Math.sin(a)).toFixed(2)}`;
-function wedge(i,r1,r2){const a=ang(i),b=ang(i+1);
+function wedge(i,r1,r2,g=GAP){const a=ang(i)+g,b=ang(i+1)-g;
   return `M${pt(r1,a)}L${pt(r2,a)}A${r2} ${r2} 0 0 1 ${pt(r2,b)}L${pt(r1,b)}A${r1} ${r1} 0 0 0 ${pt(r1,a)}Z`}
-function outline(vs){let d='';vs.forEach((v,i)=>{const r=rad(v),a=ang(i),b=ang(i+1);d+=(i?'L':'M')+pt(r,a)+`A${r} ${r} 0 0 1 ${pt(r,b)}`});return d+'Z'}
-function arcs(vs,gap=0.9){return vs.map((v,i)=>{const r=rad(v);return `M${pt(r,ang(i)+0.02)}A${r} ${r} 0 0 1 ${pt(r,ang(i+1)-0.02)}`}).join('')}
+const has=v=>v!=null;
+function outline(vs){let d='';vs.forEach((v,i)=>{if(!has(v))return;const r=rad(v),n=vs[(i+1)%N];d+=`M${pt(r,ang(i))}A${r} ${r} 0 0 1 ${pt(r,ang(i+1))}`;if(has(n))d+=`L${pt(rad(n),ang(i+1))}`});return d}
 
-function chart(svg,vals,{tint=true,ref=null,range=null,alpha=1,sw=1.2}={}){
+function chart(svg,vals,{ref=null,alpha=1}={}){
   let s='';
-  if(tint) for(let i=0;i<N;i++) s+=`<path d="${wedge(i,R0,R)}" fill="${col(i,92,60)}" opacity=".55"/>`;
-  vals.forEach((v,i)=>{s+=`<path d="${wedge(i,R0,rad(v))}" fill="${col(i)}" fill-opacity="${alpha}" stroke="var(--card)" stroke-width="${sw}"><title>${esc(COMPETENCES[i])}: ${v}</title></path>`});
-  if(range){s+=`<path d="${arcs(range[0])}${arcs(range[1])}" fill="none" stroke="var(--out)" stroke-opacity=".6" stroke-dasharray="3 3"/>`}
-  if(ref) s+=`<path d="${outline(ref)}" fill="none" stroke="var(--out)" stroke-width="2"/>`;
-  s+=`<circle cx="${C}" cy="${C}" r="${R0-2}" fill="var(--card)"/>`;
+  for(let i=0;i<N;i++) s+=`<path d="${wedge(i,R0,R,0)}" fill="${col(i,94,90)}" opacity=".7"/>`;
+  s+=`<g opacity="${alpha}">`;
+  vals.forEach((v,i)=>{ if(has(v)&&v>0) s+=`<path d="${wedge(i,R0+3,rad(v)-3)}" fill="${col(i)}" stroke="${col(i)}" stroke-width="6" stroke-linejoin="round"><title>${esc(COMPETENCES[i].n)}: ${fmt(v)} (${LEVELS[Math.round(v)]||'–'})</title></path>`});
+  s+='</g>';
+  for(let k=1;k<MAX;k++) s+=`<circle cx="${C}" cy="${C}" r="${rad(k)}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5" pointer-events="none"/>`;
+  if(ref) s+=`<path d="${outline(ref)}" fill="none" stroke="var(--out)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  s+=`<circle cx="${C}" cy="${C}" r="${R0-1}" fill="var(--card)"/>`;
   svg.innerHTML=s;
 }
 
+let field=parse().field;
 function render(){
-  const {field,mode,vals,ext,demo}=parse();
+  const {vals,demo,bad,count}=parse();
   const f=FIELDS[field];
   $('tabs').innerHTML=Object.entries(FIELDS).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===field}">${esc(v.tab)}</button>`).join('');
   $('ftitle').textContent=f.name;$('fdesc').textContent=f.desc;$('refh').textContent='Reference: '+f.tab;
-  const lo=f.med.map(m=>m+f.lo),hi=f.med.map(m=>m+f.hi);
   const src=$('src');
-  if(vals){
-    src.className=demo?'note warn':'note';
-    src.textContent=demo?'Example values: open this page from the Menon platform to see your own chart next to the reference profile.':'You came from the Menon platform. Your values are shown next to the reference profile. They stay in your browser and are not sent to a server.';
-    $('modelabel').textContent={self:'Self-assessment',external:'External feedback',both:'Self-assessment and external feedback'}[mode]||'Latest measurement';
-    chart($('me'),vals,{ref:$('showref').checked?f.med:null});
-  }else{
-    src.className='note warn';
-    src.textContent='No Menon values found in the link. Open this page from the Menon platform to see your own chart next to the reference.';
-    $('modelabel').textContent='No measurement';
-    chart($('me'),Array(N).fill(0),{ref:$('showref').checked?f.med:null});
-  }
-  chart($('ref'),f.med,{alpha:.75,range:[lo,hi],ref:f.med});
+  src.className=demo?'note warn':'note';
+  src.textContent=bad?`The link carries ${count} values, ${N} are expected. Example values are shown instead.`
+    :demo?'Example values: open this page from the Menon platform to see your own chart next to the reference profile.'
+    :'You came from the Menon platform. Your values are shown next to the reference profile. They stay in your browser and are not sent to a server.';
+  $('modelabel').textContent=demo?'Example values':'Your latest measurement';
+  chart($('me'),vals,{ref:$('showref').checked?f.med:null});
+  chart($('ref'),f.med,{alpha:.85});
 
-  $('rows').innerHTML=COMPETENCES.map((c,i)=>{const v=vals?vals[i]:null,p=x=>(Math.max(0,Math.min(MAX,x))/MAX*100).toFixed(1)+'%';
-    return `<div class="row"><span>${esc(c)}</span><div class="bar"><s style="left:${p(lo[i])};width:calc(${p(hi[i])} - ${p(lo[i])})"></s>${v!=null?`<i style="width:${p(v)};background:${col(i)}"></i>`:''}<b style="left:${p(f.med[i])}"></b></div><span>${v!=null?v:'–'} / ${f.med[i]}</span></div>`}).join('');
-
-  let pick;
-  if(vals){
-    pick=COMPETENCES.map((c,i)=>({i,gap:f.med[i]-vals[i]})).filter(x=>x.gap>0).sort((a,b)=>b.gap-a.gap).slice(0,6);
-    $('courseintro').textContent=pick.length?'These competences are below the typical level in this field. The courses below can help you build them.':'Your profile reaches the typical level of this field in every competence. Browse all courses at cdeteaching.';
-  }else{
-    pick=[];$('courseintro').textContent='Open the page from Menon to get course suggestions for your profile.';
-  }
-  const list=pick.length?pick:[];
-  $('courses').innerHTML=list.flatMap(({i})=>COURSES[i].map(k=>`<a class="course" style="--c:${col(i)}" href="${esc(k.u)}" target="_blank" rel="noopener"><strong>${esc(k.t)}</strong><small>${esc(COMPETENCES[i])}</small></a>`)).join('')
+  const p=x=>(clamp(x)/MAX*100).toFixed(1)+'%';
+  $('rows').innerHTML=COMPETENCES.map((c,i)=>{const m=f.med[i];return `<div class="row"><span>${esc(c.n)}</span><div class="bar"><i style="width:${p(vals[i])};background:${col(i)}"></i>${has(m)?`<b style="left:${p(m)}"></b>`:''}</div><span>${fmt(vals[i])} / ${has(m)?fmt(m):'–'}</span></div>`}).join('');
+  $('refh').textContent=`Reference: ${f.tab} (n=${f.n})`;
+  $('prof').innerHTML=[['About the practitioners in this profile',f.who],['Recurring professional activities',f.tasks],['Situations encountered in this profile',f.sit],['Competence application',f.app]].map(([h,t])=>`<section><h3>${esc(h)}</h3><p>${esc(t)}</p></section>`).join('');
+  $('profh').textContent=f.name;
+  const pick=COMPETENCES.map((c,i)=>({i,gap:f.med[i]-vals[i]})).filter(x=>has(f.med[x.i])&&x.gap>0).sort((a,b)=>b.gap-a.gap).slice(0,6);
+  $('courseintro').textContent=pick.length?'These competences are below the typical level in this field. The courses below can help you build them.':'Your profile reaches the typical level of this field in every competence. Browse all courses at cdeteaching.';
+  $('courses').innerHTML=pick.flatMap(({i})=>COURSES[i].map(k=>`<a class="course" style="--c:${col(i)}" href="${esc(k.u)}" target="_blank" rel="noopener"><strong>${esc(k.t)}</strong><small>${esc(COMPETENCES[i].n)}</small></a>`)).join('')
     +`<a class="course" style="--c:var(--acc)" href="${esc(COURSE_BASE)}" target="_blank" rel="noopener"><strong>All courses at cdeteaching</strong><small>cdeteaching.github.io</small></a>`;
-
-  for(const b of document.querySelectorAll('#tabs button')) b.onclick=()=>{
-    const p=location.hash.slice(1).split('-');
-    if(FIELDS[p[0]]) p[0]=b.dataset.k; else p.unshift(b.dataset.k);
-    location.hash=p.filter(Boolean).join('-');
-  };
+  for(const b of document.querySelectorAll('#tabs button')) b.onclick=()=>{field=b.dataset.k;render()};
 }
+$('about').innerHTML=`<h2>About the profiles</h2>${ABOUT.project.map(t=>`<p>${esc(t)}</p>`).join('')}<h3>How to use the profiles</h3>${ABOUT.use.map(t=>`<p>${esc(t)}</p>`).join('')}<h3>Comparing the three fields</h3><p>${esc(ABOUT.compare)}</p>`;
 $('showref').addEventListener('change',render);
-addEventListener('hashchange',render);
+addEventListener('hashchange',()=>{field=parse().field;render()});
 render();
 }
 </script>
