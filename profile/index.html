@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your competence profile</title>
+<meta name="claude:search" content="A page that reads a Menon measurement of ten competences from the link, draws it as a coloured radial chart and sets it beside reference profiles of three professional fields. Visitors switch between fields, see where their profile sits against the typical level, and get links to matching e-learning courses. Competence dashboard, radar chart, career field comparison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<header class="top"><a href="../">Competencies in Practice</a><nav><a href="../#profiles">Profiles</a><a href="../#study">The study</a><a href="https://cdeteaching.github.io/" target="_blank" rel="noopener">Courses</a></nav></header>
+<nav class="tabs" id="tabs" aria-label="Professional fields"></nav>
+
+<p class="kicker">Qualification profile · BRIDGE study, 2026</p>
+<h1 id="ftitle">Research and research-related fields</h1>
+<p id="fdesc"></p>
+<p class="note" id="src">You came from the Menon platform. Your values stay in your browser and are not sent to a server.</p>
+
+<hr>
+<h2>Your profile and this field</h2>
+<p class="small">The black outline shows the level at which each competence is <strong>typically demanded</strong> in this field, as reported by practitioners. It describes practice, it is not a target or an assessment.</p>
+
+<div class="grid">
+  <section class="card">
+    <h3>Your Menon chart</h3>
+    <p class="sub" id="modelabel">Latest measurement</p>
+    <svg id="me" viewBox="0 0 440 440" role="img" aria-label="Your competence chart"></svg>
+    <label class="chk"><input type="checkbox" id="showref" checked> Show the field's typical level as outline</label>
+  </section>
+  <section class="card">
+    <h3 id="refh">Reference</h3>
+    <p class="sub">Typical level of demand (median of practitioners)</p>
+    <svg id="ref" viewBox="0 0 440 440" role="img" aria-label="Reference profile of the field"></svg>
+  </section>
+</div>
+
+<h2 style="margin-top:32px">Competence by competence</h2>
+<p class="small">Coloured bar: your value. Black tick: the level typically demanded in this field. Levels: 1 remember, 2 understand, 3 apply, 4 analyse, 5 create / evaluate. Professional and disciplinary competences were not part of the study and have no reference.</p>
+<div class="rows" id="rows"></div>
+
+<hr>
+<h2>Working in this field</h2>
+<p class="kicker" id="profh"></p>
+<div class="prof" id="prof"></div>
+
+<hr>
+<h2>Courses that fit</h2>
+<p id="courseintro" class="small"></p>
+<div class="courses" id="courses"></div>
+
+<hr>
+<p><a href="../">About the project and the BRIDGE study</a></p>
+
+<details>
+  <summary>How the link works</summary>
+  <p>Menon appends the ten values of your chart to the link after <code>#</code>, on a scale from 0 to 5, for example <code>#2.6-3-2.4-3.2-1.6-2.2-3.6-1.4-3.2-2.4</code>. The reference profiles of the three fields are part of this page. The part after <code>#</code> is never sent to the web server, so your values stay in the browser.</p>
+  <p class="small">Course links are placeholders for now.</p>
+</details>
+</main>
+
+<script src="../data.js"></script>
+<script>
+{
+let field=parse().field;
+function render(){
+  const {vals,demo,bad,count}=parse();
+  const f=FIELDS[field];
+  $('tabs').innerHTML=Object.entries(FIELDS).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===field}">${esc(v.tab)}</button>`).join('');
+  $('ftitle').textContent=f.name;$('fdesc').textContent=f.desc;$('refh').textContent='Reference: '+f.tab;
+  const src=$('src');
+  src.className=demo?'note warn':'note';
+  src.textContent=bad?`The link carries ${count} values, ${N} are expected. Example values are shown instead.`
+    :demo?'Example values: open this page from the Menon platform to see your own chart next to the reference profile.'
+    :'You came from the Menon platform. Your values are shown next to the reference profile. They stay in your browser and are not sent to a server.';
+  $('modelabel').textContent=demo?'Example values':'Your latest measurement';
+  chart($('me'),vals,{ref:$('showref').checked?f.med:null});
+  chart($('ref'),f.med,{alpha:.85});
+
+  const p=x=>(clamp(x)/MAX*100).toFixed(1)+'%';
+  $('rows').innerHTML=COMPETENCES.map((c,i)=>{const m=f.med[i];return `<div class="row"><span>${esc(c.n)}</span><div class="bar"><i style="width:${p(vals[i])};background:${col(i)}"></i>${has(m)?`<b style="left:${p(m)}"></b>`:''}</div><span>${fmt(vals[i])} / ${has(m)?fmt(m):'–'}</span></div>`}).join('');
+  $('refh').textContent=`Reference: ${f.tab} (n=${f.n})`;
+  $('prof').innerHTML=[['About the practitioners in this profile',f.who],['Recurring professional activities',f.tasks],['Situations encountered in this profile',f.sit],['Competence application',f.app]].map(([h,t])=>`<section><h3>${esc(h)}</h3><p>${esc(t)}</p></section>`).join('');
+  $('profh').textContent=f.name;
+  const pick=COMPETENCES.map((c,i)=>({i,gap:f.med[i]-vals[i]})).filter(x=>has(f.med[x.i])&&x.gap>0).sort((a,b)=>b.gap-a.gap).slice(0,6);
+  $('courseintro').textContent=pick.length?'These competences are below the typical level in this field. The courses below can help you build them.':'Your profile reaches the typical level of this field in every competence. Browse all courses at cdeteaching.';
+  $('courses').innerHTML=pick.flatMap(({i})=>COURSES[i].map(k=>`<a class="course" style="--c:${col(i)}" href="${esc(k.u)}" target="_blank" rel="noopener"><strong>${esc(k.t)}</strong><small>${esc(COMPETENCES[i].n)}</small></a>`)).join('')
+    +`<a class="course" style="--c:var(--acc)" href="${esc(COURSE_BASE)}" target="_blank" rel="noopener"><strong>All courses at cdeteaching</strong><small>cdeteaching.github.io</small></a>`;
+  for(const b of document.querySelectorAll('#tabs button')) b.onclick=()=>{field=b.dataset.k;render()};
+}
+$('showref').addEventListener('change',render);
+addEventListener('hashchange',()=>{field=parse().field;render()});
+render();
+}
+</script>
+</body>
+</html>
